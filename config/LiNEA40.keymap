@@ -17,8 +17,7 @@
 #define FUNCTION 4
 #define SCROLL 5
 #define WIRELESS 6
-#define CMDTAP 7
-#define GESTURE 8
+#define GESTURE 7
 
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
@@ -121,18 +120,6 @@
 
 / {
     macros {
-        // 英数を送って CMDTAP を 300ms 有効化（cmd_eisu のタップ側から使う）
-        macro_eisu_cmdtap: macro_eisu_cmdtap {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <0>;
-            tap-ms = <5>;
-            bindings =
-                <&macro_tap>,
-                <&kp LANG2>,
-                <&sl_cmdtap CMDTAP>;
-        };
-
         /* ()を入力する */
 
         macro_parens: macro_parens {
@@ -256,18 +243,8 @@
             tap-ms = <20>;
         };
 
-        // 300ms だけ有効な sticky layer（cmd_eisu タップ後の2回目押しを拾う用）
-
-        sl_cmdtap: sl_cmdtap {
-            compatible = "zmk,behavior-sticky-key";
-            #binding-cells = <1>;
-            release-after-ms = <300>;
-            bindings = <&mo>;
-        };
-
-        // Cmd/英数キー用 Hold-Tap。使い方: &cmd_eisu LGUI 0
-        //   長押し: Cmd / タップ: 英数（＋CMDTAP を 300ms 有効化）
-        //   タップ直後にもう一度押し続ける: Shift、もう一度タップ: 英数のまま（CMDTAP 上の &hm LSHIFT LANG2）
+        // Cmd/英数キー用 Hold-Tap。使い方: &cmd_eisu LGUI LANG2
+        //   長押し: Cmd / タップ: 英数
 
         cmd_eisu: cmd_eisu {
             compatible = "zmk,behavior-hold-tap";
@@ -276,7 +253,7 @@
             tapping-term-ms = <160>;
             // quick-tap は外す（英数タップ直後の Cmd+C 等がタップ扱いになるため）
             flavor = "hold-preferred";
-            bindings = <&kp>, <&macro_eisu_cmdtap>;
+            bindings = <&kp>, <&kp>;
         };
 
         // 一般的なHold-Tap (Hold: Modifier, Tap: Key)
@@ -332,10 +309,8 @@
             tapping-term-ms = <180>;
             quick-tap-ms = <150>;
             // 直前の入力から 100ms 以内はタップ扱い（タイピング中の誤爆防止）
-            require-prior-idle-ms = <100>;
-            // balanced: 押下中に他キーを「押して離す」と即ホールド（Shift+A など素早い操作でも Shift になる）
-            //           ロールオーバー（Z↓ A↓ Z↑）はタップのまま
-            flavor = "balanced";
+            // require-prior-idle-ms = <100>;
+            flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
 
@@ -401,7 +376,7 @@
 &kp Q         &kp W        &kp E       &kp R               &kp T                                              &kp Y             &kp U  &kp I      &kp O          &kp P
 &kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                              &kp H             &kp J  &l_scrl SCROLL K      &l_scrl GESTURE L  &kp RET
 &st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                              &kp N             &kp M  &kp COMMA  &st RCTRL DOT  &st RSHIFT TAB
-&mo FUNCTION  &kp LCTRL    &kp LALT    &lt_k SYMBOL LANG1  &cmd_eisu LGUI 0  &stl FUNCTION SPACE    &bs_sft RSHIFT BSPC  &lt_k NUMBER LANG2       &kp LG(LA(LEFT))  &kp LG(LA(RIGHT))  &hm RSHIFT ESC
+&mo FUNCTION  &kp LCTRL    &kp LALT    &lt_k SYMBOL LANG1  &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_sft RSHIFT BSPC  &lt_k NUMBER LANG1       &kp LG(LA(LEFT))  &kp LG(LA(RIGHT))  &hm RSHIFT ESC
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
@@ -424,7 +399,7 @@
         NUMBER {
             bindings = <
 &kp N1    &kp N2     &kp N3    &kp N4    &kp N5                           &kp N6    &kp N7    &kp N8  &kp N9     &kp N0
-&kp EXCL  &kp QMARK  &kp DEL   &kp BSPC  &macro_braces                    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans
+&kp EXCL  &kp QMARK  &kp LC(BSPC)   &kp BSPC  &macro_braces               &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans
 &trans    &trans     &st LALT LBKT  &kp RBKT  &macro_parens               &kp EQUAL   &kp MINUS   &trans  &trans     &trans
 &trans    &trans     &trans    &trans    &trans         &trans    &trans  &trans              &trans  &trans     &trans
             >;
@@ -480,18 +455,7 @@
             >;
         };
 
-        //7 cmd_eisu タップ直後 300ms だけ有効。同じキーを押し続けると Shift（タップなら英数）
-
-        CMDTAP {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                               &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                               &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                               &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &hm LSHIFT LANG2  &trans    &trans  &trans          &trans  &trans  &trans
-            >;
-        };
-
-        //8 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
+        //7 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
 
         GESTURE {
             bindings = <
