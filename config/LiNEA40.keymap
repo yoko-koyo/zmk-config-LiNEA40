@@ -353,10 +353,10 @@
 
         default_layer {
             bindings = <
-&kp Q         &kp W        &kp E       &kp R               &kp T                                                             &kp Y               &kp U  &kp I      &kp O              &kp P
-&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                             &kp H               &kp J  &kp K      &l_scrl GESTURE L  &kp 」
-&st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                                             &kp N               &kp M  &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
-&kp LSHIFT    &kp LCTRL    &kp LALT    &hm LALT LANG1      &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_lt SYMBOL BSPC   &lt_k NUMBER LANG1         &kp LBKT   &kp RBKT           &hm RSHIFT ESC
+&kp Q         &kp W        &kp E       &kp R               &kp T                                                            &kp Y   &kp U       &kp I      &kp O              &kp P
+&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                            &kp H   &kp J       &kp K      &l_scrl GESTURE L  &kp RET
+&st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                                            &kp N   &kp M       &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
+&kp LSHIFT    &kp LCTRL    &kp LALT    &hm LALT LANG1      &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_lt SYMBOL BSPC  &lt_k NUMBER LANG1  &kp LBKT   &kp RBKT           &hm RSHIFT ESC
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
