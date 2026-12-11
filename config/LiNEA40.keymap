@@ -22,7 +22,8 @@
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
 // git pull | ./flash_r.sh 右用
-// マウスジェスチャー（SYMBOL レイヤー中 = 右親指 &bs_lt SYMBOL BSPC 長押し中にボールで描く）
+
+// マウスジェスチャー（SYMBOL レイヤー中 = 右親指 BSPC 長押し中にボールで描く）
 
 &zip_mouse_gesture {
     stroke-size = <70>;   // 1方向と判定する移動量。小さいほど少ない操作で反応（タブジェスチャーと同じ）
@@ -119,7 +120,7 @@
 
 / {
     macros {
-        /* ()を入力する */
+        // () を入力する
 
         macro_parens: macro_parens {
             compatible = "zmk,behavior-macro";
@@ -129,7 +130,7 @@
             bindings = <&kp LPAR &kp RPAR>;
         };
 
-        /* []を入力する */
+        // [] を入力する
 
         macro_brackets: macro_brackets {
             compatible = "zmk,behavior-macro";
@@ -139,7 +140,7 @@
             bindings = <&kp LBKT &kp RBKT>;
         };
 
-        /* {}を入力する */
+        // {} を入力する
 
         macro_braces: macro_braces {
             compatible = "zmk,behavior-macro";
@@ -148,6 +149,8 @@
             tap-ms = <10>;
             bindings = <&kp LBRC &kp RBRC>;
         };
+
+        // () {} を入力する
 
         macro_if: if {
             compatible = "zmk,behavior-macro";
@@ -160,33 +163,30 @@
     combos {
         compatible = "zmk,combos";
 
-        /* ============================================================
-           CATEGORY: MOUSE & SYSTEM (CamelCase)
-           =========================================================== */
-        // Bluetoothレイヤー(6)呼び出し : 右端縦3キー同時押し
+        // キー番号: 上段 0-9 / 中段 10-19 / 下段 20-29 / 親指段 30-40
 
         BluetoothLayer {
-            bindings = <&mo WIRELESS>;
+            bindings = <&mo WIRELESS>;  // 右下3キー同時押しで WIRELESS レイヤー
             key-positions = <40 38 39>;
         };
 
         c_boot {
             bindings = <&bootloader>;
-            key-positions = <6 7 8 9>;   // U I O P
+            key-positions = <6 7 8 9>;   // U+I+O+P 同時押しでブートローダー
         };
 
         combo_sqt {
-            bindings = <&kp SQT>;
+            bindings = <&kp SQT>;       // K+L 同時押しで '
             key-positions = <18 17>;
         };
 
         combo_semi {
-            bindings = <&kp SEMI>;
+            bindings = <&kp SEMI>;      // J+K 同時押しで ;
             key-positions = <17 16>;
         };
 
         combo_macro_parens {
-            bindings = <&macro_parens>;
+            bindings = <&macro_parens>; // ,+. 同時押しで ()
             key-positions = <27 28>;
         };
 
@@ -196,23 +196,23 @@
         };
 
         combo_back_slash {
-            bindings = <&kp BSLH>;      // U+I 同時押しで バックスラッシュ
+            bindings = <&kp BSLH>;      // U+I 同時押しでバックスラッシュ
             key-positions = <6 7>;
         };
 
         combo_m_if {
-            bindings = <&macro_if>;
+            bindings = <&macro_if>;     // D+F+J+K 同時押しで () {}
             key-positions = <16 17 13 12>;
         };
 
         combo_esc {
-            bindings = <&kp ESC>;
+            bindings = <&kp ESC>;       // J+L 同時押しで ESC
             key-positions = <16 18>;
             timeout-ms = <60>;
         };
 
         combo_at {
-            bindings = <&kp AT>;
+            bindings = <&kp AT>;        // Y+U 同時押しで @
             key-positions = <5 6>;
         };
 
@@ -237,36 +237,30 @@
             tap-ms = <20>;
         };
 
-        // Cmd/英数キー用 Hold-Tap。使い方: &cmd_eisu LGUI LANG2
-        //   長押し: Cmd / タップ: 英数
+        // Cmd/英数キー用 Hold-Tap（長押し: Cmd / タップ: 英数）。使い方: &cmd_eisu LGUI LANG2
+        // quick-tap は外す（英数タップ直後の Cmd+C 等がタップ扱いになるため）
 
         cmd_eisu: cmd_eisu {
             compatible = "zmk,behavior-hold-tap";
             label = "CMD_EISU";
             #binding-cells = <2>;
             tapping-term-ms = <180>;
-
-            // quick-tap は外す（英数タップ直後の Cmd+C 等がタップ扱いになるため）
-
             flavor = "hold-preferred";
             bindings = <&kp>, <&kp>;
         };
 
-        // 一般的なHold-Tap (Hold: Modifier, Tap: Key)
+        // 修飾キー用 Hold-Tap（hold-preferred）。左親指 Alt/かな、右下 Shift/ESC
 
         hm: hm {
             compatible = "zmk,behavior-hold-tap";
             label = "HM";
             #binding-cells = <2>;
             tapping-term-ms = <195>;
-
-            // quick-tap-ms = <190>;
-
             flavor = "hold-preferred";
             bindings = <&kp>, <&kp>;
         };
 
-        // BSPC 用 Layer-Tap (Hold: レイヤー, Tap: BSPC)。タップの BSPC を優先する設定。使い方: &bs_lt SYMBOL BSPC
+        // BSPC 用 Layer-Tap（長押し: レイヤー / タップ: BSPC）。使い方: &bs_lt SYMBOL BSPC
         // tap-preferred: tapping-term を超えて押し続けた時だけレイヤー（途中で他キーを押してもタップのまま）
         // quick-tap: タップ直後にもう一度押し続けると BSPC のリピート
         // require-prior-idle: タイピング中の連続入力ではレイヤーにしない
@@ -282,7 +276,7 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // 一般的なLayer-Tap (Hold: Layer, Tap: Key)
+        // 右親指用 Layer-Tap（長押し: NUMBER / タップ: かな）
 
         lt_k: lt_k {
             compatible = "zmk,behavior-hold-tap";
@@ -290,13 +284,11 @@
             #binding-cells = <2>;
             tapping-term-ms = <195>;
             flavor = "hold-preferred";
-            hold-while-undecided;   // 押した瞬間にレイヤーを有効にし、ジェスチャーをすぐ始められるようにする
-            // quick-tap-ms = <10>;
-
+            hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
             bindings = <&mo>, <&kp>;
         };
 
-        // 修飾キー用 Hold-Tap（Z/X/C/DOT/EQUAL）
+        // 文字キー兼修飾キー用 Hold-Tap（Z/X/C/DOT/TAB）。タップ優先
 
         st: st {
             compatible = "zmk,behavior-hold-tap";
@@ -308,29 +300,24 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // スペース用 Layer-Tap (Hold: FUNCTION, Tap: SPACE)
+        // スペース用 Layer-Tap（長押し: FUNCTION / タップ: SPACE）。値は CLine46 の slt と同じ
+        // 押した瞬間から FUNCTION を有効にし、ボールを動かすとすぐスクロールになるようにする。
+        // タップと判定されたら FUNCTION を解除してから SPACE を送る。押下中の他キーは判定後に処理される
 
         stl: stl {
             compatible = "zmk,behavior-hold-tap";
             label = "STL";
             #binding-cells = <2>;
-
-            // CLine46 の slt と同じ値
-
             tapping-term-ms = <170>;
             quick-tap-ms = <140>;
             require-prior-idle-ms = <140>;
             flavor = "balanced";
-
-            // 押した瞬間から FUNCTION を有効にし、ボールを動かすとすぐスクロールになるようにする。
-            // タップと判定されたら FUNCTION を解除してから SPACE を送る。押下中の他キーは判定後に処理される
-
             hold-while-undecided;
             bindings = <&mo>, <&kp>;
         };
 
-        // 文字キー用 Layer-Tap（K: SCROLL / F・L: GESTURE）
-        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとスクロール・タブジェスチャーになる
+        // 文字キー用 Layer-Tap（F・L: GESTURE）
+        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとタブジェスチャーになる
         // tap-preferred + require-prior-idle でタイピング中は文字のまま
 
         l_scrl: l_scrl {
@@ -362,8 +349,7 @@
     keymap {
         compatible = "zmk,keymap";
 
-        //0 デフォルト
-        // 右下2キー: 前のタブ / 次のタブ（Cmd+Option+← / →）
+        // 0 デフォルト
 
         default_layer {
             bindings = <
@@ -376,7 +362,7 @@
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
         };
 
-        //1 マウス操作用
+        // 1 マウス操作用
 
         MOUSE {
             bindings = <
@@ -387,8 +373,7 @@
             >;
         };
 
-        //2 数字・基本記号・矢印キー
-        // 右親指（BSPC）の負担を減らすため、左手の D/F 位置に DEL / BSPC を置く
+        // 2 数字・基本記号・矢印キー
 
         NUMBER {
             bindings = <
@@ -401,7 +386,7 @@
             sensor-bindings = <&re_kp C_VOL_DN C_VOL_UP>;
         };
 
-        //3 記号
+        // 3 記号
 
         SYMBOL {
             bindings = <
@@ -414,7 +399,7 @@
             sensor-bindings = <&re_kp C_BRI_DN C_BRI_UP>;
         };
 
-        //4 F1〜F12・テンキー
+        // 4 F1〜F12・テンキー
 
         FUNCTION {
             bindings = <
@@ -425,7 +410,7 @@
             >;
         };
 
-        //5 スクロール操作用
+        // 5 スクロール操作用
 
         SCROLL {
             bindings = <
@@ -438,7 +423,7 @@
             sensor-bindings = <&mouse_scrl SCRL_LEFT SCRL_RIGHT>;
         };
 
-        //6 通信・システム設定
+        // 6 通信・システム設定
 
         WIRELESS {
             bindings = <
@@ -449,7 +434,7 @@
             >;
         };
 
-        //7 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
+        // 7 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
 
         GESTURE {
             bindings = <
