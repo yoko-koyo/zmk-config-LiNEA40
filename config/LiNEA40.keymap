@@ -354,7 +354,7 @@
         default_layer {
             bindings = <
 &kp Q         &kp W        &kp E       &kp R               &kp T                                                             &kp Y               &kp U  &kp I      &kp O              &kp P
-&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                             &kp H               &kp J  &kp K      &l_scrl GESTURE L  &kp RET
+&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                             &kp H               &kp J  &kp K      &l_scrl GESTURE L  &kp 」
 &st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                                             &kp N               &kp M  &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
 &kp LSHIFT    &kp LCTRL    &kp LALT    &hm LALT LANG1      &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_lt SYMBOL BSPC   &lt_k NUMBER LANG1         &kp LBKT   &kp RBKT           &hm RSHIFT ESC
             >;
@@ -391,8 +391,8 @@
         SYMBOL {
             bindings = <
 &kp EXCL   &kp AT     &kp HASH  &kp DLLR  &kp PRCNT                          &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR
-&kp GRAVE  &kp TILDE  &kp LBKT  &kp RBKT  &macro_brackets                    &kp SQT    &kp DQT    &kp SEMI   &kp COLON  &kp QMARK
-&kp BSLH   &kp PIPE   &kp LBRC  &kp RBRC  &macro_parens                      &kp PLUS   &kp UNDER  &kp LT     &kp GT     &kp SLASH
+&kp GRAVE  &kp TILDE  &kp LBKT  &kp RBKT  &macro_parens                      &kp SQT    &kp DQT    &kp SEMI   &kp COLON  &kp QMARK
+&kp BSLH   &kp PIPE   &kp LBRC  &kp RBRC  &macro_brackets                    &kp PLUS   &kp UNDER  &kp LT     &kp GT     &kp SLASH
 &trans     &trans     &trans    &trans    &trans           &trans    &trans  &trans                &trans     &trans     &trans
             >;
 
@@ -403,10 +403,10 @@
 
         FUNCTION {
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4   &kp F5                     &kp ASTRK  &kp N7  &kp N8  &kp N9  &kp N0
+&kp F1  &kp F2  &kp F3  &kp F4   &kp F5                     &kp DOT    &kp N7  &kp N8  &kp N9  &kp N0
 &kp F6  &kp F7  &kp F8  &kp F9   &kp F10                    &kp SLASH  &kp N4  &kp N5  &kp N6  &trans
-&trans  &trans  &trans  &kp F11  &kp F12                    &kp UNDER  &kp N1  &kp N2  &kp N3  &trans
-&trans  &trans  &trans  &trans   &trans   &trans    &trans  &trans             &trans  &trans  &trans
+&trans  &trans  &trans  &kp F11  &kp F12                    &kp COMMA  &kp N1  &kp N2  &kp N3  &trans
+&trans  &trans  &trans  &trans   &trans   &trans    &trans  &kp N0             &trans  &trans  &trans
             >;
         };
 
