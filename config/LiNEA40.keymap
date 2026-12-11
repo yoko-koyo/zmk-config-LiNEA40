@@ -22,7 +22,6 @@
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
 // git pull | ./flash_r.sh 右用
-
 // マウスジェスチャー（SYMBOL レイヤー中 = &lt_k SYMBOL LG(SEMI) 長押し中にボールで描く）
 
 &zip_mouse_gesture {
@@ -221,7 +220,6 @@
             bindings = <&kp GRAVE>;     // H+J 同時押しで `
             key-positions = <15 16>;
         };
-
     };
 
     behaviors {
@@ -247,7 +245,9 @@
             label = "CMD_EISU";
             #binding-cells = <2>;
             tapping-term-ms = <180>;
+
             // quick-tap は外す（英数タップ直後の Cmd+C 等がタップ扱いになるため）
+
             flavor = "hold-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -304,8 +304,10 @@
             #binding-cells = <2>;
             tapping-term-ms = <180>;
             quick-tap-ms = <150>;
+
             // 直前の入力から 100ms 以内はタップ扱い（タイピング中の誤爆防止）
             // require-prior-idle-ms = <100>;
+
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -369,10 +371,10 @@
 
         default_layer {
             bindings = <
-&kp Q         &kp W        &kp E       &kp R               &kp T                                              &kp Y             &kp U  &kp I      &kp O              &kp P
-&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                              &kp H             &kp J  &kp K      &l_scrl GESTURE L  &kp RET
-&st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                              &kp N             &kp M  &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
-&kp LSHIFT    &kp LCTRL    &kp LALT    &lt_k SYMBOL LANG1  &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_sft RSHIFT BSPC  &lt_k NUMBER LANG1     &kp LG(LA(LEFT))   &kp LG(LA(RIGHT))  &hm RSHIFT ESC
+&kp Q         &kp W        &kp E       &kp R               &kp T                                                             &kp Y               &kp U  &kp I      &kp O              &kp P
+&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                             &kp H               &kp J  &kp K      &l_scrl GESTURE L  &kp RET
+&st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                                             &kp N               &kp M  &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
+&kp LSHIFT    &kp LCTRL    &kp LALT    &lt_k SYMBOL LANG1  &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_sft RSHIFT BSPC  &lt_k NUMBER LANG1         &kp LBKT   &kp RBKT           &hm RSHIFT RET
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
@@ -382,10 +384,10 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans    &trans    &trans      &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans             &trans    &trans  &trans
 &trans  &trans  &trans  &trans  &trans                    &trans  &mb_lt SCROLL MB2  &mkp MB1  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans    &trans    &trans      &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans            &trans    &trans      &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans             &trans    &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                     &trans    &trans  &trans
             >;
         };
 
@@ -394,10 +396,10 @@
 
         NUMBER {
             bindings = <
-&kp N1    &kp N2     &kp N3    &kp N4    &kp N5                           &kp N6    &kp N7    &kp N8  &kp N9     &kp N0
-&kp EXCL  &kp QMARK  &kp LC(BSPC)   &kp BSPC  &macro_braces               &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans
-&trans    &trans     &st LALT LBKT  &kp RBKT  &macro_parens               &kp EQUAL &kp MINUS &trans  &trans     &trans
-&trans    &trans     &trans    &trans    &trans         &trans    &trans  &trans              &trans  &trans     &trans
+&kp N1    &kp N2     &kp N3    &kp N4    &kp N5                           &kp N6     &kp N7     &kp N8  &kp N9     &kp N0
+&kp EXCL  &kp QMARK  &kp LBKT  &kp RBKT  &macro_parens                    &kp LEFT   &kp DOWN   &kp UP  &kp RIGHT  &trans
+&trans    &trans     &trans    &trans    &macro_braces                    &kp EQUAL  &kp MINUS  &trans  &trans     &trans
+&trans    &trans     &trans    &trans    &trans         &trans    &trans  &trans                &trans  &trans     &trans
             >;
 
             sensor-bindings = <&re_kp C_VOL_DN C_VOL_UP>;
