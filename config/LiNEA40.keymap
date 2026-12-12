@@ -18,18 +18,19 @@
 #define SCROLL 5
 #define WIRELESS 6
 #define GESTURE 7
+#define WINDOW 8
 
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
 // git pull | ./flash_r.sh 右用
 
-// マウスジェスチャー（SYMBOL レイヤー中 = 右親指 BSPC 長押し中にボールで描く）
+// マウスジェスチャー（SYMBOL / WINDOW レイヤー中 = 右親指 BSPC または D 長押し中にボールで描く）
 
 &zip_mouse_gesture {
     stroke-size = <70>;   // 1方向と判定する移動量。小さいほど少ない操作で反応（タブジェスチャーと同じ）
     gesture-cooldown-ms = <300>;   // 発動後、次のジェスチャーを受け付けない時間（既定 500）
     enable-eager-mode;
-    always-active;       // SYMBOL レイヤーの間だけこの processor が呼ばれるので常時有効でよい
+    always-active;       // SYMBOL / WINDOW レイヤーの間だけこの processor が呼ばれるので常時有効でよい
     suppress-movement;   // ジェスチャー中はカーソルを動かさない
     mission_control {
         pattern = <GESTURE_UP>;
@@ -105,7 +106,7 @@
     };
 
     gesture {
-        layers = <SYMBOL>;
+        layers = <SYMBOL WINDOW>;
         input-processors = <&zip_mouse_gesture>;
     };
 
@@ -288,7 +289,7 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // 文字キー兼修飾キー用 Hold-Tap（Z/X/C/DOT/TAB）。タップ優先
+        // 文字キー兼修飾キー用 Hold-Tap（Z/X/DOT/TAB）。タップ優先
 
         st: st {
             compatible = "zmk,behavior-hold-tap";
@@ -316,8 +317,8 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // 文字キー用 Layer-Tap（F・L: GESTURE）
-        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとタブジェスチャーになる
+        // 文字キー用 Layer-Tap（F・L: GESTURE / D: WINDOW）
+        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとタブ・ウィンドウ操作ジェスチャーになる
         // tap-preferred + require-prior-idle でタイピング中は文字のまま
 
         l_scrl: l_scrl {
@@ -353,10 +354,10 @@
 
         default_layer {
             bindings = <
-&kp Q         &kp W        &kp E       &kp R               &kp T                                                            &kp Y   &kp U       &kp I      &kp O              &kp P
-&kp A         &kp S        &kp D       &l_scrl GESTURE F   &kp G                                                            &kp H   &kp J       &kp K      &l_scrl GESTURE L  &kp RET
-&st LSHIFT Z  &st LCTRL X  &st LALT C  &kp V               &kp B                                                            &kp N   &kp M       &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
-&kp LSHIFT    &kp LCTRL    &kp LALT    &hm LALT LANG1      &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_lt SYMBOL BSPC  &lt_k NUMBER LANG1  &kp LBKT   &kp RBKT           &hm RSHIFT ESC
+&kp Q         &kp W        &kp E     &kp R              &kp T                                                            &kp Y   &kp U       &kp I      &kp O              &kp P
+&kp A         &kp S        &l_scrl WINDOW D  &l_scrl GESTURE F  &kp G                                                            &kp H   &kp J       &kp K      &l_scrl GESTURE L  &kp RET
+&st LSHIFT Z  &st LCTRL X  &kp C     &kp V              &kp B                                                            &kp N   &kp M       &kp COMMA  &st RCTRL DOT      &st RSHIFT TAB
+&kp LSHIFT    &kp LCTRL    &kp LALT  &hm LALT LANG1     &cmd_eisu LGUI LANG2  &stl FUNCTION SPACE    &bs_lt SYMBOL BSPC  &lt_k NUMBER LANG1  &kp LBKT   &kp RBKT           &hm RSHIFT ESC
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_UP SCRL_DOWN>;
@@ -437,6 +438,17 @@
         // 7 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
 
         GESTURE {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
+            >;
+        };
+
+        // 8 D 長押し中のウィンドウ操作ジェスチャー用（キーは全て透過）
+
+        WINDOW {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
