@@ -245,7 +245,7 @@
             compatible = "zmk,behavior-hold-tap";
             label = "CMD_EISU";
             #binding-cells = <2>;
-            tapping-term-ms = <180>;
+            tapping-term-ms = <195>;
             flavor = "hold-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -295,8 +295,8 @@
             compatible = "zmk,behavior-hold-tap";
             label = "ST";
             #binding-cells = <2>;
-            tapping-term-ms = <170>;
-            quick-tap-ms = <85>;
+            tapping-term-ms = <175>;
+            quick-tap-ms = <130>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
