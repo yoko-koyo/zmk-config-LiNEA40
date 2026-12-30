@@ -18,19 +18,18 @@
 #define SCROLL 5
 #define WIRELESS 6
 #define GESTURE 7
-#define WINDOW 8
 
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
 // git pull | ./flash_r.sh 右用
 
-// マウスジェスチャー（SYMBOL / WINDOW レイヤー中 = 右親指 BSPC または D 長押し中にボールで描く）
+// マウスジェスチャー（SYMBOL レイヤー中 = 左親指 かな 長押し中にボールで描く）
 
 &zip_mouse_gesture {
     stroke-size = <70>;   // 1方向と判定する移動量。小さいほど少ない操作で反応（タブジェスチャーと同じ）
     gesture-cooldown-ms = <300>;   // 発動後、次のジェスチャーを受け付けない時間（既定 500）
     enable-eager-mode;
-    always-active;       // SYMBOL / WINDOW レイヤーの間だけこの processor が呼ばれるので常時有効でよい
+    always-active;       // SYMBOL レイヤーの間だけこの processor が呼ばれるので常時有効でよい
     suppress-movement;   // ジェスチャー中はカーソルを動かさない
     mission_control {
         pattern = <GESTURE_UP>;
@@ -106,7 +105,7 @@
     };
 
     gesture {
-        layers = <SYMBOL WINDOW>;
+        layers = <SYMBOL>;
         input-processors = <&zip_mouse_gesture>;
     };
 
@@ -271,22 +270,6 @@
             bindings = <&kp>, <&kp>;
         };
 
-        // BSPC 用 Layer-Tap（長押し: レイヤー / タップ: BSPC）。使い方: &bs_lt SYMBOL BSPC
-        // tap-preferred: tapping-term を超えて押し続けた時だけレイヤー（途中で他キーを押してもタップのまま）
-        // quick-tap: タップ直後にもう一度押し続けると BSPC のリピート
-        // require-prior-idle: タイピング中の連続入力ではレイヤーにしない
-
-        bs_lt: bs_lt {
-            compatible = "zmk,behavior-hold-tap";
-            label = "BS_LT";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
-            require-prior-idle-ms = <150>;
-            flavor = "tap-preferred";
-            bindings = <&mo>, <&kp>;
-        };
-
         // 右親指用 Layer-Tap（長押し: NUMBER / タップ: かな）
 
         lt_k: lt_k {
@@ -328,8 +311,8 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // 文字キー用 Layer-Tap（F・L: GESTURE / D: WINDOW）
-        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとタブ・ウィンドウ操作ジェスチャーになる
+        // 文字キー用 Layer-Tap（F・L: GESTURE）
+        // 押した瞬間からレイヤーを有効にし、長押し中にボールを動かすとタブ操作ジェスチャーになる
         // tap-preferred + require-prior-idle でタイピング中は文字のまま
 
         l_scrl: l_scrl {
@@ -449,17 +432,6 @@
         // 7 F / L 長押し中のタブ移動ジェスチャー用（キーは全て透過）
 
         GESTURE {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
-            >;
-        };
-
-        // 8 D 長押し中のウィンドウ操作ジェスチャー用（キーは全て透過）
-
-        WINDOW {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
