@@ -206,6 +206,16 @@
             key-positions = <16 17 13 12>;
         };
 
+        combo_ret {
+            bindings = <&kp RET>;       // J+I 同時押しで Enter
+            key-positions = <16 7>;
+        };
+
+        combo_tab {
+            bindings = <&kp TAB>;       // H+U 同時押しで Tab
+            key-positions = <15 6>;
+        };
+
         combo_esc {
             bindings = <&kp ESC>;       // J+L 同時押しで ESC
             key-positions = <16 18>;
