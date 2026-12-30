@@ -207,8 +207,8 @@
         };
 
         combo_ret {
-            bindings = <&kp RET>;       // M+K 同時押しで Enter
-            key-positions = <26 17>;
+            bindings = <&kp RET>;       // J+I 同時押しで Enter
+            key-positions = <16 7>;
         };
 
         combo_tab {
@@ -306,7 +306,8 @@
             label = "ST";
             #binding-cells = <2>;
             tapping-term-ms = <175>;
-            quick-tap-ms = <130>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <120>;
             flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
         };
