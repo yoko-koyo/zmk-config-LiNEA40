@@ -207,8 +207,8 @@
         };
 
         combo_ret {
-            bindings = <&kp RET>;       // J+N 同時押しで Enter
-            key-positions = <16 25>;
+            bindings = <&kp RET>;       // M+K 同時押しで Enter
+            key-positions = <26 17>;
         };
 
         combo_tab {
