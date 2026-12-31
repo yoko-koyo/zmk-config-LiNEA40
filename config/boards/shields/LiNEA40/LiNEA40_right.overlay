@@ -36,7 +36,7 @@
         zip_temp_layer: zip_temp_layer {
             compatible = "zmk,input-processor-temp-layer";
             #input-processor-cells = <2>;
-            require-prior-idle-ms = <100000>;
+            require-prior-idle-ms = <200>;   /* キー入力から 200ms 以内のボール移動ではレイヤーを有効にしない */
             /* クリックキーなどを押している間に解除されないようにする設定 */
             excluded-positions = <16 17 18>; 
         };
@@ -50,7 +50,7 @@
 
         /* ここで定義した zip_temp_layer を呼び出す */
         /* 第1引数: マウスレイヤー番号(1)、第2引数: 解除までの時間(ms) */
-        input-processors = <&pointer_accel>, <&zip_temp_layer 1 20000>;
+        input-processors = <&pointer_accel>, <&zip_temp_layer 1 20000>;   /* テスト: 1000ms 前後から体感を確認 */
     };
 };
 
