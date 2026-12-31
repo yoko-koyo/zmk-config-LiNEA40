@@ -253,7 +253,7 @@
             compatible = "zmk,behavior-hold-tap";
             label = "HM";
             #binding-cells = <2>;
-            tapping-term-ms = <195>;
+            tapping-term-ms = <180>;
             flavor = "hold-preferred";
             bindings = <&kp>, <&kp>;
         };
@@ -264,7 +264,7 @@
             compatible = "zmk,behavior-hold-tap";
             label = "LT_K";
             #binding-cells = <2>;
-            tapping-term-ms = <195>;
+            tapping-term-ms = <180>;
             flavor = "hold-preferred";
             hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
             bindings = <&mo>, <&kp>;
