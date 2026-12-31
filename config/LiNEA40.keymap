@@ -205,6 +205,11 @@
             key-positions = <16 17 13 12>;
         };
 
+        combo_ret {
+            bindings = <&kp RET>;       // SPACE+BSPC 同時押しで Enter
+            key-positions = <35 36>;
+        };
+
         combo_tab {
             bindings = <&kp TAB>;       // H+U 同時押しで Tab
             key-positions = <15 6>;
