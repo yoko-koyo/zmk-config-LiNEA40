@@ -19,6 +19,11 @@
 #define WIRELESS 6
 #define GESTURE 7
 
+// 文字キーコンボの判定時間
+
+#define COMBO_TERM_FAST 40
+#define COMBO_IDLE 150
+
 // 書き込みコマンド
 // git pull | ./flash_l.sh 左用
 // git pull | ./flash_r.sh 右用
@@ -164,6 +169,8 @@
         compatible = "zmk,combos";
 
         // キー番号: 上段 0-9 / 中段 10-19 / 下段 20-29 / 親指段 30-40
+        // 文字キーのコンボは COMBO_TERM_FAST 以内の同時押しのみ、かつ直前の打鍵から
+        // COMBO_IDLE 以上空いた時だけ発動（速く打っている時の誤爆防止）
 
         BluetoothLayer {
             bindings = <&mo WIRELESS>;  // 右下3キー同時押しで WIRELESS レイヤー
@@ -178,31 +185,43 @@
         combo_sqt {
             bindings = <&kp SQT>;       // K+L 同時押しで '
             key-positions = <18 17>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_semi {
             bindings = <&kp SEMI>;      // J+K 同時押しで ;
             key-positions = <17 16>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_macro_parens {
             bindings = <&macro_parens>; // ,+. 同時押しで ()
             key-positions = <27 28>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_slash {
             bindings = <&kp SLASH>;     // I+O 同時押しで /
             key-positions = <7 8>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_back_slash {
             bindings = <&kp BSLH>;      // U+I 同時押しでバックスラッシュ
             key-positions = <6 7>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_m_if {
             bindings = <&macro_if>;     // D+F+J+K 同時押しで () {}
             key-positions = <16 17 13 12>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_ret {
@@ -213,22 +232,29 @@
         combo_tab {
             bindings = <&kp TAB>;       // H+U 同時押しで Tab
             key-positions = <15 6>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_esc {
             bindings = <&kp ESC>;       // J+L 同時押しで ESC
             key-positions = <16 18>;
-            timeout-ms = <60>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_at {
             bindings = <&kp AT>;        // Y+U 同時押しで @
             key-positions = <5 6>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
 
         combo_grave {
             bindings = <&kp GRAVE>;     // H+J 同時押しで `
             key-positions = <15 16>;
+            timeout-ms = <COMBO_TERM_FAST>;
+            require-prior-idle-ms = <COMBO_IDLE>;
         };
     };
 
@@ -266,7 +292,7 @@
             #binding-cells = <2>;
             tapping-term-ms = <180>;
             flavor = "hold-preferred";
-            hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
+            // hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
             bindings = <&mo>, <&kp>;
         };
 
