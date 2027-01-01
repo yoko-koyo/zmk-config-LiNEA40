@@ -31,7 +31,7 @@
 // マウスジェスチャー（SYMBOL レイヤー中 = 左親指 かな 長押し中にボールで描く）
 
 &zip_mouse_gesture {
-    stroke-size = <70>;   // 1方向と判定する移動量。小さいほど少ない操作で反応（タブジェスチャーと同じ）
+    stroke-size = <50>;   // 1方向と判定する移動量。小さいほど少ない操作で反応
     gesture-cooldown-ms = <300>;   // 発動後、次のジェスチャーを受け付けない時間（既定 500）
     enable-eager-mode;
     always-active;       // SYMBOL レイヤーの間だけこの processor が呼ばれるので常時有効でよい
@@ -292,7 +292,7 @@
             #binding-cells = <2>;
             tapping-term-ms = <180>;
             flavor = "hold-preferred";
-            // hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
+            hold-while-undecided;   // 押した瞬間にレイヤーを有効にする
             bindings = <&mo>, <&kp>;
         };
 
